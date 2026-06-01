@@ -1,13 +1,11 @@
 package in.wily;
 
-import java.util.ArrayList;
+import java.util.*;
 
 public class StringMatching {
     static void main(String[] args) {
-        String txt = "geeksforgeeks";
-        String pattern = "geek";
-        var sm = new StringMatching();
-        System.out.println(sm.longestPrefix(txt));
+        var test = new TestCase();
+        test.testRepeatedStringMatch();
     }
 
     // example: "abcabcababd"
@@ -47,18 +45,47 @@ public class StringMatching {
         return s.substring(0, lps[n-1]);
     }
 
-    private int[] calculateLPS(String pattern) {
+    // https://leetcode.com/problems/repeated-string-match/description/
+    public int repeatedStringMatch(String a, String b) {
+        int m = a.length();
+        int n = b.length();
+        // one m in start and another m in end
+        int safeBound = n + (2 * m);
+
+        int i = 0;
+        int j = 0;
+        var lps = calculateLPS(b);
+
+        while(i < safeBound) {
+            if(a.charAt(i % m) == b.charAt(j)) {
+                i++;
+                j++;
+                if(j == n) return Math.ceilDiv(i, m);
+            }
+            else {
+                if(j == 0) i++;
+                else j = lps[j - 1];
+            }
+        }
+
+        return -1;
+    }
+
+    public int[] calculateLPS(String pattern) {
         int n = pattern.length();
         int[] lps = new int[n];
         int len = 0;
         int i = 1;
 
-        while (i < n) {
-            if(pattern.charAt(i) == pattern.charAt(len))
-                lps[i++] = ++len;
+        while(i < n) {
+            if(pattern.charAt(i) == pattern.charAt(len)) {
+                len++;
+                lps[i] = len;
+                i++;
+            }
             else {
-                if(len != 0) len = lps[len - 1];
-                else i++;
+                if(len == 0) i++;
+                else len = lps[len - 1];
             }
         }
 
