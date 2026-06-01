@@ -7,11 +7,12 @@ public class StringMatching {
         String txt = "geeksforgeeks";
         String pattern = "geek";
         var sm = new StringMatching();
-        System.out.println(sm.kmpSearch(pattern, txt));
+        System.out.println(sm.longestPrefix(txt));
     }
 
     // example: "abcabcababd"
     // i | len | status
+    // https://www.geeksforgeeks.org/problems/search-pattern0205/1
     public ArrayList<Integer> kmpSearch(String text, String pattern) {
         int m = text.length();
         int n = pattern.length();
@@ -37,6 +38,13 @@ public class StringMatching {
         }
 
         return ans;
+    }
+
+    // https://leetcode.com/problems/longest-happy-prefix/description/
+    public String longestPrefix(String s) {
+        int n = s.length();
+        var lps = calculateLPS(s);
+        return s.substring(0, lps[n-1]);
     }
 
     private int[] calculateLPS(String pattern) {
